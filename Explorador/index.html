@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Te amo</title>
+  <meta name="description" content="Cuenta el tiempo que llevamos juntos y muestra fotos lindas.">
+  <link rel="icon" type="image/png" href="corazon.webp">
+
+  <style>
+    :root{
+      --bg:#434343;
+      --muted:#9e9e9e;
+      --text:#ffffff;
+      --gap:1.5rem;
+      --max-width:1200px;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:var(--bg);
+      color:var(--muted);
+    }
+    .page{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:2rem;
+      box-sizing:border-box;
+      gap:1rem;
+    }
+    main{
+      text-align:center;
+      max-width:var(--max-width);
+      width:100%;
+    }
+    h1{
+      color:var(--text);
+      font-size:clamp(1.5rem,4vw,3rem);
+      margin:0;
+      font-weight:700;
+    }
+    #contador{
+      margin-top:0.75rem;
+      font-size:clamp(1rem,2.2vw,1.5rem);
+      color:var(--text);
+      background:rgba(255,255,255,0.03);
+      padding:0.5rem 0.85rem;
+      border-radius:8px;
+      display:inline-block;
+      min-width:14rem;
+    }
+    .gallery{
+      display:flex;
+      gap:1.25rem;
+      margin-top:1.25rem;
+      flex-wrap:wrap;
+      justify-content:center;
+      align-items:center;
+    }
+    figure{
+      margin:0;
+      width:calc(200px + 2vw);
+      max-width:220px;
+      text-align:center;
+    }
+    img{
+      width:100%;
+      height:auto;
+      display:block;
+      border-radius:8px;
+      object-fit:cover;
+      background:linear-gradient(180deg,#666,#444);
+    }
+    figcaption{
+      margin-top:0.5rem;
+      font-size:0.9rem;
+      color:var(--muted);
+    }
+
+    @media (max-width:420px){
+      .gallery{gap:0.75rem}
+      figure{width:40vw}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main>
+      <h1>Tiempo juntos ^^</h1>
+
+      <div id="contador" role="status" aria-live="polite">Cargando contador...</div>
+
+      <p style="color:var(--text); margin-top:1rem; font-weight:600;">Fotos lindas :3</p>
+
+      <section class="gallery" aria-label="Galería de fotos lindas">
+        <figure>
+          <img src="mano.webp" alt="Manos tomadas" loading="lazy" onerror="this.style.display='none'">
+          <figcaption>Mano</figcaption>
+        </figure>
+
+        <figure>
+          <img src="fj.webp" alt="Foto fj" loading="lazy" onerror="this.style.display='none'">
+          <figcaption>fj</figcaption>
+        </figure>
+
+        <figure>
+          <img src="chicle.webp" alt="Chicle" loading="lazy" onerror="this.style.display='none'">
+          <figcaption>Chicle</figcaption>
+        </figure>
+
+        <figure>
+          <img src="mono.webp" alt="Mono" loading="lazy" onerror="this.style.display='none'">
+          <figcaption>Mono</figcaption>
+        </figure>
+
+        <figure>
+          <img src="foto.webp" alt="Foto" loading="lazy" onerror="this.style.display='none'">
+          <figcaption>Foto</figcaption>
+        </figure>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const inicio = new Date("2023-12-09T00:00:00");
+
+      function plural(n, singular, pluralForm) {
+        return n === 1 ? singular : pluralForm;
+      }
+
+      function actualizarContador(){
+        const ahora = new Date();
+        let diff = Math.max(0, ahora - inicio);
+
+        const segundosTot = Math.floor(diff / 1000);
+        const dias = Math.floor(segundosTot / 86400);
+        const horas = Math.floor((segundosTot % 86400) / 3600);
+        const minutos = Math.floor((segundosTot % 3600) / 60);
+        const segundos = segundosTot % 60;
+
+        const texto = dias + " " + plural(dias,"día","días") + ", " +
+                      horas + " " + plural(horas,"hora","horas") + ", " +
+                      minutos + " " + plural(minutos,"minuto","minutos") + ", " +
+                      segundos + " " + plural(segundos,"segundo","segundos");
+
+        const el = document.getElementById("contador");
+        if (el) el.textContent = texto;
+      }
+
+      actualizarContador();
+      setInterval(actualizarContador, 1000);
+    })();
+  </script>
+</body>
+</html>
